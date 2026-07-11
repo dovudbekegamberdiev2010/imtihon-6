@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <form action="" method="get">
+        {% csrf_token %}
+        <input type="text" name = 'q' placeholder="search" value="{{ request.GET.q }}">  
+        <button type="submit">search</button>
+
+        
+    </form>
+    
+    
+        
+    <p><a href="{% url 'create' %}">Yangi uy qoshish</a></p>
+
+    <p>Sotiladigan uylar</p>
+    {% for uy in uylar %}
+        <img src="{{ uy.rasm.url }}" alt="{{ uy.nomi }}" style="max-width: 200px;">
+        <div>
+            <p>{{uy.nomi}}</p>
+            <p>{{uy.manzili}}</p>
+            <p>{{uy.xonalar_soni}}</p>
+            <p>{{uy.maydoni}}</p>
+            <p>{{uy.narhi}}</p>
+            
+            <a href="{% url 'detail' uy.pk %}"><button>Batafsil</button></a>
+            <a href="{% url 'delete' uy.pk %}"><button>ocirish</button></a>
+            <a href="{% url 'update' uy.pk %}"><button>yangilash</button></a>
+
+        </div>
+
+        {%empty%}
+        Hali uylar yoq
+
+    {% endfor %}
+    
+
+{% endblock content %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <form action="" method="post">
+        <p>Rosttan ham ochirishni hohlaysizmi ?</p>
+        {% csrf_token %}
+        <a href="{% url 'home' %}"><button>yoq</button></a>
+        <button type="submit">ha</button>
+    </form>
+{% endblock content %}

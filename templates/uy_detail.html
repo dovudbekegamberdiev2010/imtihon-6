@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <img src="{{ uy.rasm.url }}" alt="{{ uy.nomi }}" style="max-width: 200px;">
+        <div>
+            <p>{{uy.nomi}}</p>
+            <p>{{uy.manzili}}</p>
+            <p>{{uy.xonalar_soni}}</p>
+            <p>{{uy.maydoni}}</p>
+            <p>{{uy.narhi}}</p>
+            <p>{{uy.tavsif}}</p>
+            
+
+        </div>
+    <a href="{% url 'home' %}"><button type="button">Main Menu</button></a>
+{% endblock content %}
